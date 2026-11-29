@@ -2,6 +2,8 @@
 
 一个面向中文电商的购买决策 skill：先判断需求是否成立，再判断品类、监管类别和版本，最后用证据分级与四个出口给出可执行的结论。
 
+**先看一次完整问答**：[`examples/01-power-bank.md`](examples/01-power-bank.md)（用户说不清 10000 还是 20000，看它怎么问、怎么选）。
+
 ## 它能做什么
 
 - 把“我要买 X”拆成场景、品类、监管类别和关键参数
@@ -50,6 +52,8 @@ shopping-decision/
 │   └── _模板.md             # 新品类模板
 ├── templates/
 │   └── preferences.md       # 私有偏好模板（复制到 个人笔记/ 后使用）
+├── examples/
+│   └── 01-power-bank.md    # 问答案例：10000 vs 20000mAh 怎么选
 └── README.md
 ```
 

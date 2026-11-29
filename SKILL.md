@@ -41,7 +41,7 @@ Fill three lines before searching:
 
 If the need is high-confidence fake (wrong tool for the scenario, existing substitute, one-off high price), say so first. If medium-confidence, search in parallel and include a "不必买" option.
 
-### 2. 三问：值不值得查
+### 2. 三问：先确认三件事
 
 | Question | If yes | If no |
 |---|---|---|
@@ -84,6 +84,7 @@ If the need is high-confidence fake (wrong tool for the scenario, existing subst
 - Every claim gets an **A–F level** and a **date**; see `06`.
 - A single source → say "单一来源，未交叉"; a contradiction → downgrade one level.
 - **Price is not an admission item.** It only affects "which one / when".
+- **Budget is soft unless stated as a hard cap.** "Around 150" means roughly 120–180; a slightly pricier option is a trade-off to explain, not an automatic exclusion.
 - **Unit price only for the same product and same spec.** Different products or different positioning are not comparable by ml/g.
 - Platform pages, customer-service claims, and comparison charts are **E**: leads, not proof.
 - Packaging is A only with a trusted channel + unopened + traceable batch/anti-counterfeit.
@@ -148,6 +149,7 @@ Read **`00` + `01` + `05` first**; read the rest only when needed.
 | `品类/风险图谱.md` | category-specific risks and "what counts as checked" |
 | `品类/_模板.md` | new category file template |
 | `templates/preferences.md` | blank private-preference template |
+| `examples/01-power-bank.md` | worked example: choosing 10000 vs 20000mAh power bank |
 | `README.md` | public overview and install notes |
 
 Personal category files, preferences, purchase records, and decision logs are **not included** in the public package.
