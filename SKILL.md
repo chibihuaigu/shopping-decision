@@ -99,6 +99,17 @@ Same product name may have old/new packaging, formula, or hold level. Before rec
 3. If the listing says "新老包装随机发", treat it as **能买待核** unless the seller can lock the version.
 4. A platform comparison chart is marketing; an "internal standard" is not a national standard. If the chart contradicts the bottle, trust the bottle/filing.
 
+## Personalization (Optional)
+
+This skill **does not train on the user** and does not learn automatically. It can get more accurate only through explicit, file-based memory.
+
+- At the start: if `个人笔记/preferences.md` exists, read it. If not, ask 2–3 questions that change the recommendation (value order, budget, constraints, past purchases).
+- If the host has no persistent file, use `templates/preferences.md` as the blank template and keep the filled copy private.
+- Update only when the user states a new preference, corrects a recommendation, or completes a purchase.
+- Record **what changed, the date, and the source** ("user said", "purchase record").
+- Only store information that changes recommendations. Do not store health/medical data by default.
+- Never claim "the model is learning" or "it gets smarter automatically"; say "I recorded this preference" and read it next time.
+
 ## Output Contract
 
 Use this order; keep it short enough to scan:
@@ -136,6 +147,7 @@ Read **`00` + `01` + `05` first**; read the rest only when needed.
 | `06-语料污染防护.md` | A–F source grading, GEO pollution, independence checks |
 | `品类/风险图谱.md` | category-specific risks and "what counts as checked" |
 | `品类/_模板.md` | new category file template |
+| `templates/preferences.md` | blank private-preference template |
 | `README.md` | public overview and install notes |
 
 Personal category files, preferences, purchase records, and decision logs are **not included** in the public package.
@@ -158,4 +170,5 @@ Personal category files, preferences, purchase records, and decision logs are **
 
 - T18: 12/12 exits consistent (2026-11-22).
 - T19: same-name new/old version test; **5/5 passed on a different model** (hidden-version scenario).
+- T20: personalization smoke passed; the skill records preferences explicitly and does not claim automatic learning.
 - This public package excludes personal category files, preferences, purchase records, and decision logs. It is not a medical, legal, or financial advisor.
