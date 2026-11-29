@@ -1,0 +1,161 @@
+---
+name: shopping-decision
+description: Use when the user asks for help choosing, comparing, vetting, or deciding whether to buy a product ("挑东西", "比价", "值不值", "看测评"), checking a product link or price, or judging whether a claim is trustworthy; especially for Chinese e-commerce and health-adjacent purchases. Not for medical diagnosis, investment/speculation, pure aesthetic taste, or last-minute flash sales.
+---
+
+# Shopping Decision
+
+## Overview
+
+A personal purchase-decision system for Chinese e-commerce. It answers three questions in order: **is the need real, what exactly is being sold, and is the evidence enough to buy?**
+
+Core principle: **conclusion first, evidence boundary second, evidence chain third.** The goal is not "the best product in the world"; it is "the most defensible choice within what can be checked."
+
+## When to Use
+
+- "帮我挑 X" / "要不要买 X" / "这个链接值不值" / "这两个哪个好"
+- Comparing products, prices, specs, channels, or reviews
+- Judging whether a review, ranking, or claim is trustworthy
+- Checking a product's regulatory class, filing, ingredients, or version
+- Deciding whether a purchase is necessary at all
+
+## When Not to Use
+
+| Situation | Do instead |
+|---|---|
+| Medical symptoms (eye, ear, skin, breathing) | Triage / see a doctor; shopping only after diagnosis |
+| Investment, speculation, collectibles | This is price prediction, not evidence review |
+| Pure aesthetic taste (color, smell, feel) | Small test; no "best" claim |
+| Already paid, only payment left | Transaction check only: spec, price, channel, returns |
+| Flash sale / must buy today | Minimum acceptable standard + one refundable default |
+
+## Quick Start
+
+### 1. 第 0 闸：需求成立吗
+
+Fill three lines before searching:
+
+1. **你要的结果**：场景，不是商品名。
+2. **不买能不能解决**：现有装备 / 修理 / 习惯 / 服务 / 租。
+3. **买来用几次**：频率 × 单价。
+
+If the need is high-confidence fake (wrong tool for the scenario, existing substitute, one-off high price), say so first. If medium-confidence, search in parallel and include a "不必买" option.
+
+### 2. 三问：值不值得查
+
+| Question | If yes | If no |
+|---|---|---|
+| Is it a specific target (category, model/spec, price, channel)? | Continue | Not a shopping decision; stop |
+| Can you check whether it is 三无 / has basic qualifications? | Continue | Confirmed fake/三无 → 不能买; missing proof → 能买待核 |
+| Is the trial cost acceptable? | Full process | Reduce spec / change channel; still bad → 不必买 |
+
+### 3. 六步
+
+1. **场景**：一句话写清“谁、在哪、做什么、要解决什么”。
+2. **品类里有几种东西**：分清被混卖的物种；**同名新老版本也算混卖**。
+3. **监管类别**：妆 / 械 / 消 / 食 / 健 / 3C / 无；类别错 = 查错库。
+4. **关键 3 参数**：只留真正影响体验的 3 个。
+5. **查三样**：官方参数（D 级，需交叉）、匿名负评（E 级，样本量）、价格带（带日期）。
+6. **反向检查 + 小量试**：找反例；先买最小规格或可退渠道。
+
+### 4. 决策卡
+
+```
+1. 场景：______
+2. 品类里有：______ / ______
+3. 关键 3 参数：______ / ______ / ______
+4. 候选（含版本/级数/规格）：______
+5. 版本确认：______（无版本差异写「无」）
+```
+
+## Four Exits
+
+| Exit | Meaning | Action |
+|---|---|---|
+| **能买** | Need holds + hard info complete + no hard defect | Buy the stated spec/channel |
+| **不能买** | Hard defect: fake/三无, filing mismatch, banned ingredient, undisclosed version mismatch | Stop; give a legal alternative |
+| **能买待核** | Missing filing/spec/version, or only E-level page | Buy smallest spec + refundable channel; verify packaging on arrival |
+| **不必买** | Need does not hold: existing substitute, too low frequency, not buying solves it | Give alternative; stop |
+
+**Confidence does not change the action.** "Medium confidence" is still "能买" if the hard info is complete.
+
+## Evidence Rules
+
+- Every claim gets an **A–F level** and a **date**; see `06`.
+- A single source → say "单一来源，未交叉"; a contradiction → downgrade one level.
+- **Price is not an admission item.** It only affects "which one / when".
+- **Unit price only for the same product and same spec.** Different products or different positioning are not comparable by ml/g.
+- Platform pages, customer-service claims, and comparison charts are **E**: leads, not proof.
+- Packaging is A only with a trusted channel + unopened + traceable batch/anti-counterfeit.
+- Every conclusion gets a **concrete evidence boundary** (max 3 items):
+  `缺什么 → 影响哪个判断 → 怎么补`
+
+## Version Check (Required)
+
+Same product name may have old/new packaging, formula, or hold level. Before recommending:
+
+1. Check the **packaging image** and **level/spec**.
+2. Check the **filing number / production date**.
+3. If the listing says "新老包装随机发", treat it as **能买待核** unless the seller can lock the version.
+4. A platform comparison chart is marketing; an "internal standard" is not a national standard. If the chart contradicts the bottle, trust the bottle/filing.
+
+## Output Contract
+
+Use this order; keep it short enough to scan:
+
+1. **Conclusion**: buy / don't buy / buy pending / not necessary, with spec and channel.
+2. **Boundary**: one line, max 3 gaps, each with impact and fix.
+3. **Status**: which gate (1/2/3) and which exit.
+4. **Evidence chain**: claim, source, date, A–F level.
+5. **Counterexamples**: what was found and why not adopted; if none, say "未找到反例".
+6. **What cannot be checked**: explicit.
+7. **Residual risk**: worst case, return cost, loss.
+8. **Next step**: one concrete action.
+
+Do not use "仅供参考", "请自行判断", or "绝对/最好" without an A-level source.
+
+## Platform & Travel Boundaries
+
+- JD/Taobao/PDD: real-time price, full review lists, and discount rates are not reliably readable. Ask for a screenshot; mark it as a price reference only.
+- Cart share pages and login walls: if the browser only shows a skeleton/"open app" page, say so; do not pretend you saw the items.
+- PDD detail pages can return unrelated products or fake prices; treat as E/F.
+- Aerosol/high-speed rail/plane: 50ml cosmetic aerosol can be carry-on (≤100ml, one per type, 1L bag); 200/250ml cannot be carry-on, can be checked (≤500ml/item, total ≤2L); high-speed rail self-pressurized ≤150ml; never decant an aerosol.
+
+## File Map
+
+Read **`00` + `01` + `05` first**; read the rest only when needed.
+
+| File | Use |
+|---|---|
+| `00-适用范围.md` | 第 0 闸, three questions, scope, four exits, boundary format |
+| `01-筛选流程.md` | six steps, regulatory class, decision card, search budget |
+| `02-踩坑记录.md` | price traps, review authenticity, version traps, common mistakes |
+| `03-信息获取边界.md` | platform readability, channel trust, account risk, cart/login walls |
+| `04-决策心理.md` | maximizer vs satisficer, choice overload, five closure mechanisms |
+| `05-输出格式.md` | three gates, four exits, output template, ten self-checks |
+| `06-语料污染防护.md` | A–F source grading, GEO pollution, independence checks |
+| `品类/风险图谱.md` | category-specific risks and "what counts as checked" |
+| `品类/_模板.md` | new category file template |
+| `README.md` | public overview and install notes |
+
+Personal category files, preferences, purchase records, and decision logs are **not included** in the public package.
+
+## Common Mistakes
+
+| Mistake | Fix |
+|---|---|
+| Treating a product name as one SKU | Check new/old packaging, level, filing, date |
+| Trusting a platform comparison chart | It is E-level marketing; check the bottle |
+| Comparing unit price across different products | Only same product + same spec |
+| Saying "must buy" when it is "shortest path" | Say "most reliable tool for this goal", not "only way" |
+| Punting a standard question to the user ("ask the airline") | Search the official rule first; then give the answer |
+| Guessing import/domestic from the brand name | Check origin or filing number first |
+| Claiming you read a cart share page | Say what you actually saw; ask for a screenshot |
+| Letting price decide whether to research | Price never decides whether to check |
+| Calling three copies of one source "three sources" | Check original source independence |
+
+## Testing Status
+
+- T18: 12/12 exits consistent (2026-11-22).
+- T19: same-name new/old version test; **5/5 passed on a different model** (hidden-version scenario).
+- This public package excludes personal category files, preferences, purchase records, and decision logs. It is not a medical, legal, or financial advisor.
