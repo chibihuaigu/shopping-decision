@@ -4,11 +4,22 @@
 
 ## 1. 装到哪
 
+**最快：把下面这句发给你的 AI 工具**（路径由它自己判断）：
+
+```
+请把 https://github.com/chibihuaigu/shopping-decision 安装到你的全局 skills 目录。
+文件夹名保持 shopping-decision，确认 SKILL.md 在根目录；不要改仓库内容；如果目录已存在，先问我，不要覆盖；装完告诉我装在哪，并提醒我开新会话。
+```
+
+**手动装**：
+
 | 运行时 | 全局 | 项目内 |
 |---|---|---|
 | OpenCode | `~/.config/opencode/skills/shopping-decision/` | `.opencode/skills/shopping-decision/` |
 | Claude Code | `~/.claude/skills/shopping-decision/` | `.claude/skills/shopping-decision/` |
 | 其他 | 其 skills 目录 | 确保 `SKILL.md` 在文件夹根目录 |
+
+> 路径是 2026-12 的常见位置；运行时的 skills 政策可能变，以它的文档为准。
 
 步骤：
 
@@ -16,6 +27,20 @@
 2. 放进对应目录，文件夹名保持 `shopping-decision/`。
 3. 开一个新会话，让运行时重新加载 skills。
 4. 验证：问“帮我挑个充电宝”，看它是否先问场景和预算，而不是直接推商品。
+
+手动 `git clone`（一条一个代码块）：
+
+**OpenCode**
+
+```bash
+git clone https://github.com/chibihuaigu/shopping-decision.git ~/.config/opencode/skills/shopping-decision
+```
+
+**Claude Code**
+
+```bash
+git clone https://github.com/chibihuaigu/shopping-decision.git ~/.claude/skills/shopping-decision
+```
 
 ## 2. 第一次用
 
