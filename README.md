@@ -35,6 +35,8 @@
 
 把整个 `shopping-decision/` 文件夹放进你的 agent skills 目录，入口是 `SKILL.md`。
 
+详细步骤、更新和常见问题见 [`INSTALL.md`](INSTALL.md)。
+
 常见路径（按你的运行时为准）：
 
 - OpenCode：`~/.config/opencode/skills/shopping-decision/`
@@ -67,6 +69,8 @@ shopping-decision/
 │   └── workflows/
 │       └── check.yml        # CI：push / PR 自动跑检查
 ├── CHANGELOG.md             # 版本更新日志
+├── INSTALL.md               # 安装、更新、常见问题
+├── CONTRIBUTING.md          # 改规则 / 提 PR 的流程
 └── README.md
 ```
 
@@ -99,6 +103,10 @@ shopping-decision/
 ## 隐私
 
 这个公开包**不包含**个人购买记录、健康信息、个人偏好或决策日志；示例中的具体品牌/地点已匿名化。
+
+## 参与改进
+
+规则改动、事实纠错或案例补充，先看 [`CONTRIBUTING.md`](CONTRIBUTING.md)。
 
 ## License
 

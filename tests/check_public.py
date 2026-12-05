@@ -22,6 +22,8 @@ REQUIRED = [
     "README.md",
     "LICENSE",
     "CHANGELOG.md",
+    "INSTALL.md",
+    "CONTRIBUTING.md",
     "00-适用范围.md",
     "01-筛选流程.md",
     "02-踩坑记录.md",

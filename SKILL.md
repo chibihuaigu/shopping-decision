@@ -151,6 +151,8 @@ Read **`00` + `01` + `05` first**; read the rest only when needed.
 | `templates/preferences.md` | blank private-preference template |
 | `examples/01-power-bank.md` | worked example: choosing 10000 vs 20000mAh power bank |
 | `CHANGELOG.md` | public release notes |
+| `INSTALL.md` | install, update, troubleshooting |
+| `CONTRIBUTING.md` | rule-change and PR process |
 | `tests/check_public.py` | 6 structural checks for the public package |
 | `README.md` | public overview and install notes |
 

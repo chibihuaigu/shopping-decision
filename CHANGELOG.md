@@ -2,6 +2,18 @@
 
 记录用户可感知的变化。执行细则以 `SKILL.md` 为准。
 
+## v1.1.0 — 2026-12-05
+
+### 新增
+
+- `INSTALL.md`：OpenCode / Claude Code / 项目内安装、验证、更新、常见问题。
+- `CONTRIBUTING.md`：改规则、证据要求、PR 流程。
+- README 增加安装与贡献入口。
+
+### 工程
+
+- `tests/check_public.py` 的必需文件增加 `INSTALL.md`、`CONTRIBUTING.md`。
+
 ## v1.0.0 — 2026-12-05
 
 ### 新增
