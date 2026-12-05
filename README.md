@@ -33,15 +33,14 @@
 
 ## 安装
 
-把整个 `shopping-decision/` 文件夹放进你的 agent skills 目录，入口是 `SKILL.md`。
+**最快：把下面这句发给你的 AI 工具**（它会自己找到全局 skills 目录并安装）：
 
-详细步骤、更新和常见问题见 [`INSTALL.md`](INSTALL.md)。
+```
+请把 https://github.com/chibihuaigu/shopping-decision 安装到你的全局 skills 目录。
+文件夹名保持 shopping-decision，确认 SKILL.md 在根目录；不要改仓库内容；如果目录已存在，先问我，不要覆盖；装完告诉我装在哪，并提醒我开新会话。
+```
 
-常见路径（按你的运行时为准）：
-
-- OpenCode：`~/.config/opencode/skills/shopping-decision/`
-- Claude Code：`~/.claude/skills/shopping-decision/`
-- 其他运行时：放进其 skills/ 目录，确保 `SKILL.md` 在文件夹根目录
+不想让 AI 装，也可以手动 `git clone`；命令、更新和常见问题见 [`INSTALL.md`](INSTALL.md)。
 
 ## 文件结构
 
