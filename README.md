@@ -1,8 +1,14 @@
 # 购物决策 Skill（Shopping Decision）
 
+[![check](https://github.com/chibihuaigu/shopping-decision/actions/workflows/check.yml/badge.svg)](https://github.com/chibihuaigu/shopping-decision/actions/workflows/check.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![version](https://img.shields.io/github/v/tag/chibihuaigu/shopping-decision?label=version)](https://github.com/chibihuaigu/shopping-decision/tags)
+
 一个面向中文电商的购买决策 skill：先判断需求是否成立，再判断品类、监管类别和版本，最后用证据分级与四个出口给出可执行的结论。
 
 **先看一次完整问答**：[`examples/01-power-bank.md`](examples/01-power-bank.md)（用户说不清 10000 还是 20000，看它怎么问、怎么选）。
+
+版本变化见 [`CHANGELOG.md`](CHANGELOG.md)。
 
 ## 它能做什么
 
@@ -54,6 +60,13 @@ shopping-decision/
 │   └── preferences.md       # 私有偏好模板（复制到 个人笔记/ 后使用）
 ├── examples/
 │   └── 01-power-bank.md    # 问答案例：10000 vs 20000mAh 怎么选
+├── tests/
+│   ├── check_public.py      # 公开包结构检查（6 项）
+│   └── README.md            # 检查说明
+├── .github/
+│   └── workflows/
+│       └── check.yml        # CI：push / PR 自动跑检查
+├── CHANGELOG.md             # 版本更新日志
 └── README.md
 ```
 
@@ -81,6 +94,7 @@ shopping-decision/
 
 - T18：12/12 场景出口一致（2026-11-22）
 - T19：同名产品新旧版本隐藏场景，换模型后 5/5 通过（2026-11-29）
+- 公开包结构检查：`tests/check_public.py`（6 项，CI 自动跑）
 
 ## 隐私
 
