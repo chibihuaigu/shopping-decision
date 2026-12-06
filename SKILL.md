@@ -127,6 +127,8 @@ Use this order; keep it short enough to scan:
 
 **Show the product** (specific SKU only): include a front-pack image/link and, when available, a back-label image/link (filing number, ingredients, date). Label source + date; images are E-level leads for version/recognition, never proof of authenticity, ingredients or efficacy.
 
+**Decision path** (after status): show a compact tree (max 2 levels, 2–4 branches per level) or a 2-line if-then chain when only one variable changes the choice. The root must be a user-only condition that changes the choice; leaves must be concrete actions. It is a navigation aid, not evidence, and must not replace the conclusion or the evidence chain.
+
 Do not use "仅供参考", "请自行判断", or "绝对/最好" without an A-level source.
 
 ## Platform & Travel Boundaries
