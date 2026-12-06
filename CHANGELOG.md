@@ -2,6 +2,18 @@
 
 记录用户可感知的变化。执行细则以 `SKILL.md` 为准。
 
+## v1.2.0 — 2026-12-06
+
+### 新增
+
+- `tests/cases/cases.json`：10 个决策回归场景，覆盖四个出口 + 范围外。
+- `tests/check_cases.py`：用例结构校验 + 单份回答关键词 smoke test。
+- CI 增加决策用例检查。
+
+### 工程
+
+- `tests/check_public.py` 的必需文件增加 cases / check_cases。
+
 ## v1.1.1 — 2026-12-05
 
 ### 变更

@@ -17,6 +17,12 @@ python3 tests/check_public.py
 5. 代码块闭合。
 6. 公开包不含内部路径、内部文件名或绝对路径。
 
+## 决策用例
+
+`tests/cases/cases.json` 有 10 个场景，覆盖四个出口 + 范围外。
+`python3 tests/check_cases.py` 校验用例结构；`--answer` 可以对一份回答做关键词 smoke test。
+详见 `tests/cases/README.md`。
+
 ## 不检查什么
 
 - **个人敏感词**：姓名、城市、健康信息等由源仓库的本地 hook 兜底；公开 CI 不写这些词。

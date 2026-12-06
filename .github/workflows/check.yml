@@ -17,3 +17,5 @@ jobs:
           python-version: '3.12'
       - name: Run public package checks
         run: python3 tests/check_public.py
+      - name: Validate decision cases
+        run: python3 tests/check_cases.py

@@ -154,6 +154,8 @@ Read **`00` + `01` + `05` first**; read the rest only when needed.
 | `INSTALL.md` | install, update, troubleshooting |
 | `CONTRIBUTING.md` | rule-change and PR process |
 | `tests/check_public.py` | 6 structural checks for the public package |
+| `tests/check_cases.py` | decision-case schema and answer smoke checks |
+| `tests/cases/cases.json` | 10 decision regression cases (four exits + scope) |
 | `README.md` | public overview and install notes |
 
 Personal category files, preferences, purchase records, and decision logs are **not included** in the public package.
@@ -178,4 +180,5 @@ Personal category files, preferences, purchase records, and decision logs are **
 - T19: same-name new/old version test; **5/5 passed on a different model** (hidden-version scenario).
 - T20: personalization smoke passed; the skill records preferences explicitly and does not claim automatic learning.
 - Public package: `tests/check_public.py` runs 6 structural checks in CI.
+- Decision cases: `tests/check_cases.py` validates 10 regression cases in CI.
 - This public package excludes personal category files, preferences, purchase records, and decision logs. It is not a medical, legal, or financial advisor.

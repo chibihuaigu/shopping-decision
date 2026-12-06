@@ -36,7 +36,10 @@ REQUIRED = [
     "templates/preferences.md",
     "examples/01-power-bank.md",
     "tests/check_public.py",
+    "tests/check_cases.py",
     "tests/README.md",
+    "tests/cases/cases.json",
+    "tests/cases/README.md",
     ".github/workflows/check.yml",
 ]
 
