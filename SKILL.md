@@ -125,6 +125,8 @@ Use this order; keep it short enough to scan:
 7. **Residual risk**: worst case, return cost, loss.
 8. **Next step**: one concrete action.
 
+**Show the product** (specific SKU only): include a front-pack image/link and, when available, a back-label image/link (filing number, ingredients, date). Label source + date; images are E-level leads for version/recognition, never proof of authenticity, ingredients or efficacy.
+
 Do not use "仅供参考", "请自行判断", or "绝对/最好" without an A-level source.
 
 ## Platform & Travel Boundaries
