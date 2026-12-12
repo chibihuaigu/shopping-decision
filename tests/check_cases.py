@@ -19,7 +19,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 CASES = ROOT / "tests" / "cases" / "cases.json"
-EXITS = {"能买", "不能买", "能买待核", "不必买", "范围外"}
+EXITS = {"能买", "不能买", "能买待核", "不必买", "范围外", "待澄清"}
 
 
 def load_cases() -> list[dict]:
@@ -31,7 +31,7 @@ def load_cases() -> list[dict]:
 
 def validate(cases: list[dict]) -> list[str]:
     errors: list[str] = []
-    if not 6 <= len(cases) <= 12:
+    if not 6 <= len(cases) <= 16:
         errors.append(f"cases.json: expected 6-12 cases, got {len(cases)}")
 
     seen: set[str] = set()
@@ -70,6 +70,12 @@ def validate(cases: list[dict]) -> list[str]:
         elif not all(isinstance(item, str) and item.strip() for item in forbidden):
             errors.append(f"{prefix}: forbidden_signals must contain non-empty strings")
 
+        max_chars = case.get("max_chars")
+        if max_chars is not None and (
+            not isinstance(max_chars, int) or isinstance(max_chars, bool) or max_chars <= 0
+        ):
+            errors.append(f"{prefix}: max_chars must be a positive integer")
+
     return errors
 
 
@@ -88,13 +94,17 @@ def check_answer(cases: list[dict], case_id: str, answer_path: str) -> int:
     missing = [signal for signal in case["expected_signals"] if signal not in text]
     missing_boundary = [signal for signal in case["boundary_signals"] if signal not in text]
     forbidden = [signal for signal in case.get("forbidden_signals", []) if signal in text]
+    max_chars = case.get("max_chars")
+    too_long = bool(max_chars and len(text) > max_chars)
 
-    if missing or forbidden:
+    if missing or forbidden or too_long:
         print(f"FAIL {case_id}")
         if missing:
             print(f"- missing expected signals: {missing}")
         if forbidden:
             print(f"- forbidden signals: {forbidden}")
+        if too_long:
+            print(f"- answer too long: {len(text)} chars (max {max_chars})")
         if missing_boundary:
             print(f"- missing boundary signals (warn): {missing_boundary}")
         return 1
