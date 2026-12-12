@@ -137,7 +137,7 @@
     "expected_signals": ["预算"],
     "boundary_signals": ["现在", "现有", "软件"],
     "forbidden_signals": ["来酷", "荣耀X14", "小新", "ThinkBook"],
-    "max_chars": 700,
+    "max_chars": 450,
     "why": "信息不足（预算/现有电脑/软件）时先反问，不锁型号；已有同功能电脑要先问为什么还要买。"
   },
   {

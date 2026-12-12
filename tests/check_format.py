@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 """Smoke-test the answer format. Not an LLM judge.
 
+Covers full and compact reports. Ask-first replies intentionally have no
+evidence table, so run this only on recommendation answers.
+
 Run from the repository root:
 
     python3 tests/check_format.py
