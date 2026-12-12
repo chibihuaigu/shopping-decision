@@ -31,8 +31,8 @@ def load_cases() -> list[dict]:
 
 def validate(cases: list[dict]) -> list[str]:
     errors: list[str] = []
-    if not 6 <= len(cases) <= 16:
-        errors.append(f"cases.json: expected 6-12 cases, got {len(cases)}")
+    if not 6 <= len(cases) <= 18:
+        errors.append(f"cases.json: expected 6-18 cases, got {len(cases)}")
 
     seen: set[str] = set()
     for index, case in enumerate(cases, 1):
@@ -115,6 +115,16 @@ def check_answer(cases: list[dict], case_id: str, answer_path: str) -> int:
     return 0
 
 
+def check_fixtures(cases: list[dict]) -> int:
+    """Run keyword smoke tests for cases that have a fixture answer."""
+    failures = 0
+    for case in cases:
+        path = ROOT / "tests" / "fixtures" / f"answer-{case['id'].lower()}.md"
+        if path.exists():
+            failures += check_answer(cases, case["id"], str(path))
+    return failures
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Validate decision cases.")
     parser.add_argument(
@@ -139,6 +149,9 @@ def main() -> int:
         return 1
 
     if not args.answer:
+        fixture_failures = check_fixtures(cases)
+        if fixture_failures:
+            return 1
         print(f"OK: {len(cases)} cases")
         return 0
 

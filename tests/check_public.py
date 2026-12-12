@@ -42,6 +42,8 @@ REQUIRED = [
     "tests/fixtures/answer-sample.md",
     "tests/fixtures/answer-quick.md",
     "tests/fixtures/answer-ask.md",
+    "tests/fixtures/answer-c16.md",
+    "tests/fixtures/answer-c17.md",
     "tests/README.md",
     "tests/cases/cases.json",
     "tests/cases/README.md",

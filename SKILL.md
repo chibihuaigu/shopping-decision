@@ -1,12 +1,12 @@
 ---
 name: shopping-decision
-version: 1.3.1
+version: 1.4.0
 description: Use when the user asks for help choosing, comparing, vetting, or deciding whether to buy a product ("挑东西", "比价", "值不值", "看测评"), checking a product link or price, or judging whether a claim is trustworthy; especially for Chinese e-commerce and health-adjacent purchases. Not for medical diagnosis, investment/speculation, pure aesthetic taste, or last-minute flash sales.
 ---
 
 # Shopping Decision
 
-> Version: 1.3.1
+> Version: 1.4.0
 
 ## Overview
 
@@ -168,7 +168,7 @@ Read **`00` + `01` + `05` first**; read the rest only when needed.
 | `02-踩坑记录.md` | price traps, review authenticity, version traps, common mistakes |
 | `03-信息获取边界.md` | platform readability, channel trust, account risk, cart/login walls |
 | `04-决策心理.md` | maximizer vs satisficer, choice overload, five closure mechanisms |
-| `05-输出格式.md` | three gates, five exits, three output modes, fourteen self-checks |
+| `05-输出格式.md` | three gates, five exits, three output modes, seventeen self-checks |
 | `06-语料污染防护.md` | A–F source grading, GEO pollution, independence checks |
 | `品类/风险图谱.md` | category-specific risks and "what counts as checked" |
 | `品类/_模板.md` | new category file template |
@@ -179,7 +179,7 @@ Read **`00` + `01` + `05` first**; read the rest only when needed.
 | `CONTRIBUTING.md` | rule-change and PR process |
 | `tests/check_public.py` | 7 structural checks for the public package |
 | `tests/check_cases.py` | decision-case schema and answer smoke checks |
-| `tests/cases/cases.json` | 15 decision regression cases (exits, scope, persona) |
+| `tests/cases/cases.json` | 17 decision regression cases (exits, scope, persona) |
 | `VERSION` | current skill version |
 | `tests/check_format.py` | full/quick/ask answer-format smoke test |
 | `README.md` | public overview and install notes |
@@ -199,12 +199,17 @@ Personal category files, preferences, purchase records, and decision logs are **
 | Claiming you read a cart share page | Say what you actually saw; ask for a screenshot |
 | Letting price decide whether to research | Price never decides whether to check |
 | Calling three copies of one source "three sources" | Check original source independence |
+| Recommending a model whose critical spec is unknown | Mark it "candidate / 能买待核", not the main pick |
+| Treating an experience value as a standard | Say "rule of thumb, not a standard"; EN 893 is for mountaineering crampons |
+| Counting multiple language pages as multiple sources | One manufacturer = one source; check independence |
+| One SKU sold out = whole market sold out | Separate SKU / platform / market; check the user's channel |
 
 ## Testing Status
 
 - T18: 12/12 exits consistent (2026-11-22).
 - T19: same-name new/old version test; **5/5 passed on a different model** (hidden-version scenario).
 - T20: personalization smoke passed; the skill records preferences explicitly and does not claim automatic learning.
+- T21: critical-spec unknown and one-SKU-vs-market regressions (C16–C17), 2026-12-12.
 - Public package: `tests/check_public.py` runs 7 structural checks in CI.
-- Decision cases: `tests/check_cases.py` validates 12 regression cases in CI.
+- Decision cases: `tests/check_cases.py` validates 17 regression cases in CI.
 - This public package excludes personal category files, preferences, purchase records, and decision logs. It is not a medical, legal, or financial advisor.
