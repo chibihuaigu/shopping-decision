@@ -1,12 +1,12 @@
 ---
 name: shopping-decision
-version: 1.2.10
+version: 1.2.11
 description: Use when the user asks for help choosing, comparing, vetting, or deciding whether to buy a product ("挑东西", "比价", "值不值", "看测评"), checking a product link or price, or judging whether a claim is trustworthy; especially for Chinese e-commerce and health-adjacent purchases. Not for medical diagnosis, investment/speculation, pure aesthetic taste, or last-minute flash sales.
 ---
 
 # Shopping Decision
 
-> Version: 1.2.10
+> Version: 1.2.11
 
 ## Overview
 
@@ -105,6 +105,7 @@ Same product name may have old/new packaging, formula, or hold level. Before rec
 2. Check the **filing number / production date**.
 3. If the listing says "新老包装随机发", treat it as **能买待核** unless the seller can lock the version.
 4. A platform comparison chart is marketing; an "internal standard" is not a national standard. If the chart contradicts the bottle, trust the bottle/filing.
+5. A brand name is not a SKU: the same brand may have drug and cosmetic versions (e.g., 采乐); check the package number (药字号 vs 妆字号) before saying what it is.
 
 ## Personalization (Optional)
 
