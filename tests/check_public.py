@@ -40,6 +40,8 @@ REQUIRED = [
     "tests/check_cases.py",
     "tests/check_format.py",
     "tests/fixtures/answer-sample.md",
+    "tests/fixtures/answer-quick.md",
+    "tests/fixtures/answer-ask.md",
     "tests/README.md",
     "tests/cases/cases.json",
     "tests/cases/README.md",

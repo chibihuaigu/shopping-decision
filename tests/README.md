@@ -20,20 +20,23 @@ python3 tests/check_public.py
 
 ## 决策用例
 
-`tests/cases/cases.json` 有 12 个场景，覆盖四个出口 + 范围外。
+`tests/cases/cases.json` 有 15 个场景，覆盖四个出口 + 范围外 + 待澄清。
 `python3 tests/check_cases.py` 校验用例结构；`--answer` 可以对一份回答做关键词 smoke test。
 详见 `tests/cases/README.md`。
 
 ## 回答格式检查
 
-`tests/check_format.py` 对 `tests/fixtures/answer-sample.md` 做结构 smoke test：
-结论 / 边界 / 状态 / 决策路径 / 证据链 / 反例 / 查不到 / 剩余风险 / 下一步。
+`tests/check_format.py` 对三个 fixture 做结构 smoke test：
+
+- `answer-sample.md`：完整模式，9 项（结论 / 边界 / 状态 / 决策路径 / 证据链 / 反例 / 查不到 / 剩余风险 / 下一步）。
+- `answer-quick.md`：快答模式，5 项（结论 / 边界 / 状态 / 证据链 / 下一步）。
+- `answer-ask.md`：反问模式，1–2 个问句、≤220 字，不要求证据表。
 
 ```bash
 python3 tests/check_format.py
 ```
 
-`--answer <file>` 可以检查任意回答；它只查结构，不判断推理质量。
+`--answer <file> --mode quick|full|ask` 可以检查任意回答；它只查结构，不判断推理质量。
 
 ## 不检查什么
 

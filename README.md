@@ -75,7 +75,7 @@ shopping-decision/
 │   ├── check_cases.py       # 决策用例校验
 │   ├── README.md            # 检查说明
 │   └── cases/
-│       ├── cases.json       # 12 个决策回归场景
+│       ├── cases.json       # 15 个决策回归场景
 │       └── README.md        # 用例说明
 ├── .github/
 │   └── workflows/

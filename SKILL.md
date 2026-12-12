@@ -1,12 +1,12 @@
 ---
 name: shopping-decision
-version: 1.2.15
+version: 1.3.0
 description: Use when the user asks for help choosing, comparing, vetting, or deciding whether to buy a product ("挑东西", "比价", "值不值", "看测评"), checking a product link or price, or judging whether a claim is trustworthy; especially for Chinese e-commerce and health-adjacent purchases. Not for medical diagnosis, investment/speculation, pure aesthetic taste, or last-minute flash sales.
 ---
 
 # Shopping Decision
 
-> Version: 1.2.15
+> Version: 1.3.0
 
 ## Overview
 
@@ -86,6 +86,18 @@ If the need is high-confidence fake (wrong tool for the scenario, existing subst
 
 **Confidence does not change the action.** "Medium confidence" is still "能买" if the hard info is complete.
 
+## Output Modes
+
+Fixed spine: **Conclusion → Boundary → Status → Evidence chain → Next step**. Optional modules only when they have content.
+
+| Mode | When | Blocks |
+|---|---|---|
+| **Ask** | Category unknown, or key info missing and the user did not say "you decide" | One judgment + 1–2 questions + one promise, ≤200 characters |
+| **Quick** (default) | Single item, link check, already ordered, low/mid stakes | Conclusion, boundary, status, 3–5 row evidence chain, next step |
+| **Full** | 3+ candidates, high stakes/irreversible, health/safety/second-hand, or the user asks for a comparison | The 9-part template in `05` |
+
+High stakes = losing the money would hurt, or the purchase is irreversible (opened, custom, second-hand, health-related); no fixed amount.
+
 ## Evidence Rules
 
 - Every claim gets an **A–F level** and a **date**; see `06`.
@@ -122,16 +134,15 @@ This skill **does not train on the user** and does not learn automatically. It c
 
 ## Output Contract
 
-Use this order; keep it short enough to scan:
+**Fixed spine** (quick and full): Conclusion → Boundary → Status → Evidence chain → Next step.
 
 1. **Conclusion**: buy / don't buy / buy pending / not necessary, with spec and channel.
 2. **Boundary**: one line, max 3 gaps, each with impact and fix.
 3. **Status**: which gate (1/2/3) and which exit.
-4. **Evidence chain**: claim, source, date, A–F level.
-5. **Counterexamples**: what was found and why not adopted; if none, say "未找到反例".
-6. **What cannot be checked**: explicit.
-7. **Residual risk**: worst case, return cost, loss.
-8. **Next step**: one concrete action.
+4. **Evidence chain**: claim, source, date, A–F level; 3–5 rows in quick mode.
+5. **Next step**: one concrete action.
+
+**Full mode adds**, only when there is content: decision path, counterexamples, what cannot be checked, residual risk. Quick mode omits empty modules; full mode says "未找到反例" if none. Do not use empty headings as filler.
 
 **Show the product** (specific SKU only): include a front-pack image/link and, when available, a back-label image/link (filing number, ingredients, date). Label source + date; images are E-level leads for version/recognition, never proof of authenticity, ingredients or efficacy.
 
@@ -157,7 +168,7 @@ Read **`00` + `01` + `05` first**; read the rest only when needed.
 | `02-踩坑记录.md` | price traps, review authenticity, version traps, common mistakes |
 | `03-信息获取边界.md` | platform readability, channel trust, account risk, cart/login walls |
 | `04-决策心理.md` | maximizer vs satisficer, choice overload, five closure mechanisms |
-| `05-输出格式.md` | three gates, four exits, output template, eleven self-checks |
+| `05-输出格式.md` | three gates, five exits, three output modes, fourteen self-checks |
 | `06-语料污染防护.md` | A–F source grading, GEO pollution, independence checks |
 | `品类/风险图谱.md` | category-specific risks and "what counts as checked" |
 | `品类/_模板.md` | new category file template |
@@ -168,9 +179,9 @@ Read **`00` + `01` + `05` first**; read the rest only when needed.
 | `CONTRIBUTING.md` | rule-change and PR process |
 | `tests/check_public.py` | 7 structural checks for the public package |
 | `tests/check_cases.py` | decision-case schema and answer smoke checks |
-| `tests/cases/cases.json` | 12 decision regression cases (four exits + scope) |
+| `tests/cases/cases.json` | 15 decision regression cases (exits, scope, persona) |
 | `VERSION` | current skill version |
-| `tests/check_format.py` | answer-format smoke test |
+| `tests/check_format.py` | full/quick/ask answer-format smoke test |
 | `README.md` | public overview and install notes |
 
 Personal category files, preferences, purchase records, and decision logs are **not included** in the public package.
