@@ -1,12 +1,12 @@
 ---
 name: shopping-decision
-version: 1.2.9
+version: 1.2.10
 description: Use when the user asks for help choosing, comparing, vetting, or deciding whether to buy a product ("挑东西", "比价", "值不值", "看测评"), checking a product link or price, or judging whether a claim is trustworthy; especially for Chinese e-commerce and health-adjacent purchases. Not for medical diagnosis, investment/speculation, pure aesthetic taste, or last-minute flash sales.
 ---
 
 # Shopping Decision
 
-> Version: 1.2.9
+> Version: 1.2.10
 
 ## Overview
 
@@ -33,6 +33,8 @@ Core principle: **conclusion first, evidence boundary second, evidence chain thi
 | Flash sale / must buy today | Minimum acceptable standard + one refundable default |
 
 ## Quick Start
+
+**Before anything else**: read `品类/<category>.md` if it exists; treat it as prior research / existing inventory. Do not re-research from zero or contradict it without evidence.
 
 ### 1. 第 0 闸：需求成立吗
 
