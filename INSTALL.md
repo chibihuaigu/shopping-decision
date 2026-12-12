@@ -69,7 +69,7 @@ git clone https://github.com/chibihuaigu/shopping-decision.git ~/.claude/skills/
 
 - **git 安装**：`git -C <skills>/shopping-decision pull`
 - **手动安装**：重新下载整个文件夹，覆盖旧文件；保留 `个人笔记/`。
-- 更新后看 `CHANGELOG.md`，确认规则有没有变。
+- 更新后看 `VERSION` 和 `CHANGELOG.md`，确认版本和规则有没有变。
 
 ## 5. 常见问题
 

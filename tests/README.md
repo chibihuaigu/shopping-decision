@@ -23,6 +23,17 @@ python3 tests/check_public.py
 `python3 tests/check_cases.py` 校验用例结构；`--answer` 可以对一份回答做关键词 smoke test。
 详见 `tests/cases/README.md`。
 
+## 回答格式检查
+
+`tests/check_format.py` 对 `tests/fixtures/answer-sample.md` 做结构 smoke test：
+结论 / 边界 / 状态 / 决策路径 / 证据链 / 反例 / 查不到 / 剩余风险 / 下一步。
+
+```bash
+python3 tests/check_format.py
+```
+
+`--answer <file>` 可以检查任意回答；它只查结构，不判断推理质量。
+
 ## 不检查什么
 
 - **个人敏感词**：姓名、城市、健康信息等由源仓库的本地 hook 兜底；公开 CI 不写这些词。

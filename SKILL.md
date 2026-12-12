@@ -1,9 +1,12 @@
 ---
 name: shopping-decision
+version: 1.2.7
 description: Use when the user asks for help choosing, comparing, vetting, or deciding whether to buy a product ("挑东西", "比价", "值不值", "看测评"), checking a product link or price, or judging whether a claim is trustworthy; especially for Chinese e-commerce and health-adjacent purchases. Not for medical diagnosis, investment/speculation, pure aesthetic taste, or last-minute flash sales.
 ---
 
 # Shopping Decision
+
+> Version: 1.2.7
 
 ## Overview
 
@@ -127,7 +130,7 @@ Use this order; keep it short enough to scan:
 
 **Show the product** (specific SKU only): include a front-pack image/link and, when available, a back-label image/link (filing number, ingredients, date). Label source + date; images are E-level leads for version/recognition, never proof of authenticity, ingredients or efficacy.
 
-**Decision path** (after status): show a compact tree (max 2 levels, 2–4 branches per level) or a 2-line if-then chain when only one variable changes the choice. The root must be a user-only condition that changes the choice; leaves must be concrete actions. It is a navigation aid, not evidence, and must not replace the conclusion or the evidence chain.
+**Decision path** (between status and evidence chain): show a compact tree (max 2 levels, 2–4 branches per level) or a 2-line if-then chain when only one variable changes the choice. The root must be a user-only condition that changes the choice; leaves must be concrete actions. It is a navigation aid, not evidence, and must not replace the conclusion or the evidence chain.
 
 Do not use "仅供参考", "请自行判断", or "绝对/最好" without an A-level source.
 
@@ -161,6 +164,8 @@ Read **`00` + `01` + `05` first**; read the rest only when needed.
 | `tests/check_public.py` | 6 structural checks for the public package |
 | `tests/check_cases.py` | decision-case schema and answer smoke checks |
 | `tests/cases/cases.json` | 11 decision regression cases (four exits + scope) |
+| `VERSION` | current skill version |
+| `tests/check_format.py` | answer-format smoke test |
 | `README.md` | public overview and install notes |
 
 Personal category files, preferences, purchase records, and decision logs are **not included** in the public package.
