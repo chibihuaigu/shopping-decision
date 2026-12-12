@@ -1,12 +1,12 @@
 ---
 name: shopping-decision
-version: 1.3.0
+version: 1.3.1
 description: Use when the user asks for help choosing, comparing, vetting, or deciding whether to buy a product ("挑东西", "比价", "值不值", "看测评"), checking a product link or price, or judging whether a claim is trustworthy; especially for Chinese e-commerce and health-adjacent purchases. Not for medical diagnosis, investment/speculation, pure aesthetic taste, or last-minute flash sales.
 ---
 
 # Shopping Decision
 
-> Version: 1.3.0
+> Version: 1.3.1
 
 ## Overview
 
