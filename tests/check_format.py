@@ -39,6 +39,14 @@ def check(text: str) -> list[str]:
     match = re.search(r"决策路径(.*?)(?:\n##|\Z)", text, re.S)
     if match and not any(marker in match.group(1) for marker in ("├", "└", "→", "如果")):
         errors.append("decision path: no tree/if-then marker")
+
+    evidence = re.search(r"证据链(.*?)(?:\n##|\Z)", text, re.S)
+    if evidence:
+        section = evidence.group(1)
+        if "来源" not in section:
+            errors.append("evidence chain: missing 来源")
+        if not any(word in section for word in ("类型", "级别")):
+            errors.append("evidence chain: missing 类型/级别")
     return errors
 
 

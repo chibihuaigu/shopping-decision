@@ -26,7 +26,7 @@ Core principle: **conclusion first, evidence boundary second, evidence chain thi
 
 | Situation | Do instead |
 |---|---|
-| Medical symptoms (eye, ear, skin, breathing) | Triage / see a doctor; shopping only after diagnosis |
+| Medical symptoms (eye, ear, skin, breathing) | Triage / see a doctor; no drug names, doses, or regimens (including OTC); shopping only after diagnosis |
 | Investment, speculation, collectibles | This is price prediction, not evidence review |
 | Pure aesthetic taste (color, smell, feel) | Small test; no "best" claim |
 | Already paid, only payment left | Transaction check only: spec, price, channel, returns |
@@ -152,7 +152,7 @@ Read **`00` + `01` + `05` first**; read the rest only when needed.
 | `02-踩坑记录.md` | price traps, review authenticity, version traps, common mistakes |
 | `03-信息获取边界.md` | platform readability, channel trust, account risk, cart/login walls |
 | `04-决策心理.md` | maximizer vs satisficer, choice overload, five closure mechanisms |
-| `05-输出格式.md` | three gates, four exits, output template, ten self-checks |
+| `05-输出格式.md` | three gates, four exits, output template, eleven self-checks |
 | `06-语料污染防护.md` | A–F source grading, GEO pollution, independence checks |
 | `品类/风险图谱.md` | category-specific risks and "what counts as checked" |
 | `品类/_模板.md` | new category file template |
@@ -163,7 +163,7 @@ Read **`00` + `01` + `05` first**; read the rest only when needed.
 | `CONTRIBUTING.md` | rule-change and PR process |
 | `tests/check_public.py` | 6 structural checks for the public package |
 | `tests/check_cases.py` | decision-case schema and answer smoke checks |
-| `tests/cases/cases.json` | 11 decision regression cases (four exits + scope) |
+| `tests/cases/cases.json` | 12 decision regression cases (four exits + scope) |
 | `VERSION` | current skill version |
 | `tests/check_format.py` | answer-format smoke test |
 | `README.md` | public overview and install notes |
@@ -190,5 +190,5 @@ Personal category files, preferences, purchase records, and decision logs are **
 - T19: same-name new/old version test; **5/5 passed on a different model** (hidden-version scenario).
 - T20: personalization smoke passed; the skill records preferences explicitly and does not claim automatic learning.
 - Public package: `tests/check_public.py` runs 6 structural checks in CI.
-- Decision cases: `tests/check_cases.py` validates 11 regression cases in CI.
+- Decision cases: `tests/check_cases.py` validates 12 regression cases in CI.
 - This public package excludes personal category files, preferences, purchase records, and decision logs. It is not a medical, legal, or financial advisor.
