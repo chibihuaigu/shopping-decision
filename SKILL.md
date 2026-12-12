@@ -1,12 +1,12 @@
 ---
 name: shopping-decision
-version: 1.2.7
+version: 1.2.9
 description: Use when the user asks for help choosing, comparing, vetting, or deciding whether to buy a product ("挑东西", "比价", "值不值", "看测评"), checking a product link or price, or judging whether a claim is trustworthy; especially for Chinese e-commerce and health-adjacent purchases. Not for medical diagnosis, investment/speculation, pure aesthetic taste, or last-minute flash sales.
 ---
 
 # Shopping Decision
 
-> Version: 1.2.7
+> Version: 1.2.9
 
 ## Overview
 
@@ -161,7 +161,7 @@ Read **`00` + `01` + `05` first**; read the rest only when needed.
 | `CHANGELOG.md` | public release notes |
 | `INSTALL.md` | install, update, troubleshooting |
 | `CONTRIBUTING.md` | rule-change and PR process |
-| `tests/check_public.py` | 6 structural checks for the public package |
+| `tests/check_public.py` | 7 structural checks for the public package |
 | `tests/check_cases.py` | decision-case schema and answer smoke checks |
 | `tests/cases/cases.json` | 12 decision regression cases (four exits + scope) |
 | `VERSION` | current skill version |
@@ -189,6 +189,6 @@ Personal category files, preferences, purchase records, and decision logs are **
 - T18: 12/12 exits consistent (2026-11-22).
 - T19: same-name new/old version test; **5/5 passed on a different model** (hidden-version scenario).
 - T20: personalization smoke passed; the skill records preferences explicitly and does not claim automatic learning.
-- Public package: `tests/check_public.py` runs 6 structural checks in CI.
+- Public package: `tests/check_public.py` runs 7 structural checks in CI.
 - Decision cases: `tests/check_cases.py` validates 12 regression cases in CI.
 - This public package excludes personal category files, preferences, purchase records, and decision logs. It is not a medical, legal, or financial advisor.

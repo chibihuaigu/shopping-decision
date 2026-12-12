@@ -16,6 +16,7 @@ python3 tests/check_public.py
 4. 表格列数一致。
 5. 代码块闭合。
 6. 公开包不含内部路径、内部文件名或绝对路径。
+7. `VERSION` / `SKILL.md` / `CHANGELOG.md` 的版本一致。
 
 ## 决策用例
 

@@ -2,6 +2,13 @@
 
 记录用户可感知的变化。执行细则以 `SKILL.md` 为准。
 
+## v1.2.9 — 2026-12-12
+
+### 修复
+
+- 版本一致性：`VERSION` / `SKILL.md` / `CHANGELOG` 必须一致；公开包检查 6→7。
+- `tests/check_public.py` 增加 `check_version`，防止版本漂移。
+
 ## v1.2.8 — 2026-12-12
 
 ### 修复

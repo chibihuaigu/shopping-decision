@@ -38,4 +38,4 @@
 python3 tests/check_public.py
 ```
 
-CI 会在 push / PR 时自动跑同样的 6 项检查。
+CI 会在 push / PR 时自动跑同样的 7 项检查。

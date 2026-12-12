@@ -167,6 +167,34 @@ def check_forbidden(errors: list[str]) -> None:
                 break
 
 
+def check_version(errors: list[str]) -> None:
+    version_path = ROOT / "VERSION"
+    if not version_path.exists():
+        return
+    version = version_path.read_text(encoding="utf-8").strip()
+    if not version:
+        errors.append("VERSION: empty")
+        return
+
+    skill_path = ROOT / "SKILL.md"
+    if skill_path.exists():
+        text = skill_path.read_text(encoding="utf-8")
+        match = re.search(r"^version:\s*(\S+)", text, re.M)
+        if not match:
+            errors.append("SKILL.md: frontmatter missing version")
+        elif match.group(1) != version:
+            errors.append(f"SKILL.md: version {match.group(1)} != VERSION {version}")
+
+    changelog_path = ROOT / "CHANGELOG.md"
+    if changelog_path.exists():
+        text = changelog_path.read_text(encoding="utf-8")
+        match = re.search(r"^## v(\S+)", text, re.M)
+        if not match:
+            errors.append("CHANGELOG.md: missing version heading")
+        elif match.group(1) != version:
+            errors.append(f"CHANGELOG.md: top version {match.group(1)} != VERSION {version}")
+
+
 def main() -> int:
     errors: list[str] = []
     checks = [
@@ -176,6 +204,7 @@ def main() -> int:
         ("table columns", check_tables),
         ("code fences", check_fences),
         ("public package terms", check_forbidden),
+        ("version consistency", check_version),
     ]
     for _, fn in checks:
         fn(errors)

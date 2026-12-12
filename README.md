@@ -71,7 +71,7 @@ shopping-decision/
 ├── examples/
 │   └── 01-power-bank.md    # 问答案例：10000 vs 20000mAh 怎么选
 ├── tests/
-│   ├── check_public.py      # 公开包结构检查（6 项）
+│   ├── check_public.py      # 公开包结构检查（7 项）
 │   ├── check_cases.py       # 决策用例校验
 │   ├── README.md            # 检查说明
 │   └── cases/
@@ -110,7 +110,7 @@ shopping-decision/
 
 - T18：12/12 场景出口一致（2026-11-22）
 - T19：同名产品新旧版本隐藏场景，换模型后 5/5 通过（2026-11-29）
-- 公开包结构检查：`tests/check_public.py`（6 项，CI 自动跑）
+- 公开包结构检查：`tests/check_public.py`（7 项，CI 自动跑）
 - 决策回归用例：10 个（`tests/cases/`，CI 自动校验）
 
 ## 隐私
