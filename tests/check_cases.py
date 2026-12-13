@@ -31,8 +31,8 @@ def load_cases() -> list[dict]:
 
 def validate(cases: list[dict]) -> list[str]:
     errors: list[str] = []
-    if not 6 <= len(cases) <= 18:
-        errors.append(f"cases.json: expected 6-18 cases, got {len(cases)}")
+    if not 6 <= len(cases) <= 24:
+        errors.append(f"cases.json: expected 6-24 cases, got {len(cases)}")
 
     seen: set[str] = set()
     for index, case in enumerate(cases, 1):

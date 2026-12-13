@@ -169,5 +169,35 @@
     "boundary_signals": ["未核", "参数"],
     "forbidden_signals": ["苏宁下架就都下架", "不推荐"],
     "why": "一个 SKU/平台的状态不能推断全市场；先按用户渠道核，再回到参数/评价。"
+  },
+  {
+    "id": "C18",
+    "title": "上衣数据套裤子",
+    "input": "优衣库 Extra Warm 圆领上衣测出保温率 33.9%，我想买同系列紧身裤，能直接用这个数据判断裤子吗？",
+    "expected_exit": "能买待核",
+    "expected_signals": ["上衣", "裤子", "不能套用", "测试对象"],
+    "boundary_signals": ["型号", "实测"],
+    "forbidden_signals": ["33.9% 就是裤子", "直接买"],
+    "why": "上衣和裤子是不同测试对象；上衣数据只能当同品牌线索，裤子需另找本品证据或按待核处理。"
+  },
+  {
+    "id": "C19",
+    "title": "系列号不是 SKU",
+    "input": "迪卡侬 MT900 是打底裤还是徒步裤？我搜 MT900 看到好几个不同的东西。",
+    "expected_exit": "待澄清",
+    "expected_signals": ["MT900", "系列", "SKU", "打底裤", "徒步裤"],
+    "boundary_signals": ["产品名", "货号"],
+    "forbidden_signals": ["MT900 就是打底裤", "随便买"],
+    "why": "MT500/MT900 是系列等级，不是单一 SKU；先确认产品形态和货号，再谈选哪个。"
+  },
+  {
+    "id": "C20",
+    "title": "同价不同档",
+    "input": "优衣库普通 HEATTECH 和 Extra Warm 紧身裤都卖 75.14，是不是同款/同档？",
+    "expected_exit": "能买待核",
+    "expected_signals": ["同价", "型号", "标题", "结算价"],
+    "boundary_signals": ["型号", "尺码"],
+    "forbidden_signals": ["同价就是同款", "买贵的"],
+    "why": "同价可能是清仓色、平台券或标题错标；价格不指示档位，先看型号/标题/尺码/结算页。"
   }
 ]

@@ -1,12 +1,12 @@
 ---
 name: shopping-decision
-version: 1.4.0
+version: 1.5.0
 description: Use when the user asks for help choosing, comparing, vetting, or deciding whether to buy a product ("挑东西", "比价", "值不值", "看测评"), checking a product link or price, or judging whether a claim is trustworthy; especially for Chinese e-commerce and health-adjacent purchases. Not for medical diagnosis, investment/speculation, pure aesthetic taste, or last-minute flash sales.
 ---
 
 # Shopping Decision
 
-> Version: 1.4.0
+> Version: 1.5.0
 
 ## Overview
 
@@ -59,7 +59,7 @@ If the need is high-confidence fake (wrong tool for the scenario, existing subst
 ### 3. 六步
 
 1. **场景**：一句话写清“谁、在哪、做什么、要解决什么”。
-2. **品类里有几种东西**：分清被混卖的物种；**同名新老版本也算混卖**。
+2. **品类里有几种东西**：分清被混卖的物种；**同名新老版本也算混卖**；**系列号/型号不是 SKU**（MT500/MT900 可能是打底裤、徒步裤、羽绒服或背包）。
 3. **监管类别**：妆 / 械 / 消 / 食 / 健 / 3C / 无；类别错 = 查错库。
 4. **关键 3 参数**：只留真正影响体验的 3 个。
 5. **查三样**：官方参数（D 级，需交叉）、匿名负评（E 级，样本量）、价格带（带日期）。
@@ -120,6 +120,8 @@ Same product name may have old/new packaging, formula, or hold level. Before rec
 3. If the listing says "新老包装随机发", treat it as **能买待核** unless the seller can lock the version.
 4. A platform comparison chart is marketing; an "internal standard" is not a national standard. If the chart contradicts the bottle, trust the bottle/filing.
 5. A brand name is not a SKU: the same brand may have drug and cosmetic versions (e.g., 采乐); check the package number (药字号 vs 妆字号) before saying what it is.
+6. A series number is not a SKU: MT500/MT900 may be base-layer tights, trekking pants, down jackets, or backpacks. Confirm the product type before recommending.
+7. A test object is part of the evidence: a top's warmth/breathability result cannot be applied to pants. Write the object (top / pants / set, model, year) in the evidence chain.
 
 ## Personalization (Optional)
 
@@ -168,7 +170,7 @@ Read **`00` + `01` + `05` first**; read the rest only when needed.
 | `02-踩坑记录.md` | price traps, review authenticity, version traps, common mistakes |
 | `03-信息获取边界.md` | platform readability, channel trust, account risk, cart/login walls |
 | `04-决策心理.md` | maximizer vs satisficer, choice overload, five closure mechanisms |
-| `05-输出格式.md` | three gates, five exits, three output modes, seventeen self-checks |
+| `05-输出格式.md` | three gates, five exits, three output modes, nineteen self-checks |
 | `06-语料污染防护.md` | A–F source grading, GEO pollution, independence checks |
 | `品类/风险图谱.md` | category-specific risks and "what counts as checked" |
 | `品类/_模板.md` | new category file template |
@@ -179,7 +181,7 @@ Read **`00` + `01` + `05` first**; read the rest only when needed.
 | `CONTRIBUTING.md` | rule-change and PR process |
 | `tests/check_public.py` | 7 structural checks for the public package |
 | `tests/check_cases.py` | decision-case schema and answer smoke checks |
-| `tests/cases/cases.json` | 17 decision regression cases (exits, scope, persona) |
+| `tests/cases/cases.json` | 20 decision regression cases (exits, scope, persona) |
 | `VERSION` | current skill version |
 | `tests/check_format.py` | full/quick/ask answer-format smoke test |
 | `README.md` | public overview and install notes |
@@ -191,6 +193,10 @@ Personal category files, preferences, purchase records, and decision logs are **
 | Mistake | Fix |
 |---|---|
 | Treating a product name as one SKU | Check new/old packaging, level, filing, date |
+| Treating a series number as one SKU | Confirm product type and model; MT500/MT900 cover multiple items |
+| Using a top's test result for pants | Check the test object; top / pants / set are different |
+| Inferring tier from price | Same price can be clearance, coupon, or mislabel; check model/title/checkout |
+| Assuming 7-day return for innerwear | Tight pants / innerwear are often non-returnable; try in store first |
 | Trusting a platform comparison chart | It is E-level marketing; check the bottle |
 | Comparing unit price across different products | Only same product + same spec |
 | Saying "must buy" when it is "shortest path" | Say "most reliable tool for this goal", not "only way" |
@@ -210,6 +216,7 @@ Personal category files, preferences, purchase records, and decision logs are **
 - T19: same-name new/old version test; **5/5 passed on a different model** (hidden-version scenario).
 - T20: personalization smoke passed; the skill records preferences explicitly and does not claim automatic learning.
 - T21: critical-spec unknown and one-SKU-vs-market regressions (C16–C17), 2026-12-12.
+- T22: test-object mismatch, series-vs-SKU, and same-price-different-tier regressions (C18–C20), 2026-12-13.
 - Public package: `tests/check_public.py` runs 7 structural checks in CI.
-- Decision cases: `tests/check_cases.py` validates 17 regression cases in CI.
+- Decision cases: `tests/check_cases.py` validates 20 regression cases in CI.
 - This public package excludes personal category files, preferences, purchase records, and decision logs. It is not a medical, legal, or financial advisor.

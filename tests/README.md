@@ -20,7 +20,7 @@ python3 tests/check_public.py
 
 ## 决策用例
 
-`tests/cases/cases.json` 有 17 个场景，覆盖四个出口 + 范围外 + 待澄清。
+`tests/cases/cases.json` 有 20 个场景，覆盖四个出口 + 范围外 + 待澄清。
 `python3 tests/check_cases.py` 校验用例结构；`--answer` 可以对一份回答做关键词 smoke test。
 C16/C17 在 `tests/fixtures/answer-c16.md`、`answer-c17.md` 有示例回答；`check_cases.py` 会自动跑关键词 smoke test。
 详见 `tests/cases/README.md`。
