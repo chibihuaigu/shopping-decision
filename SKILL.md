@@ -1,12 +1,12 @@
 ---
 name: shopping-decision
-version: 1.5.0
+version: 1.6.0
 description: Use when the user asks for help choosing, comparing, vetting, or deciding whether to buy a product ("挑东西", "比价", "值不值", "看测评"), checking a product link or price, or judging whether a claim is trustworthy; especially for Chinese e-commerce and health-adjacent purchases. Not for medical diagnosis, investment/speculation, pure aesthetic taste, or last-minute flash sales.
 ---
 
 # Shopping Decision
 
-> Version: 1.5.0
+> Version: 1.6.0
 
 ## Overview
 
@@ -37,6 +37,8 @@ Core principle: **conclusion first, evidence boundary second, evidence chain thi
 **Before anything else**: read `品类/<category>.md` if it exists; treat it as prior research / existing inventory. Do not re-research from zero or contradict it without evidence. If it already has a pick, say whether you keep or upgrade it, and why.
 
 **Match the answer to the ask**: if the category is unknown, ask "what do you want to buy?" once — "you decide" covers preferences, not the category. If budget / use / existing gear is missing, reply with 3–5 sentences and 1–2 questions (≤200 characters) instead of a full report. If the user says stop listing options, give one pick plus a 3–5 row evidence table. Supplements count as out-of-scope for dosing.
+
+**Gear questions**: ask existing item (model/condition), route/use, and season/load before recommending. For shoes also ask foot width, arch, ankle history, sock thickness, and size. Ask in 2–3 grouped questions, not a checklist. Without these, give a try-on shortlist, not a single pick.
 
 ### 1. 第 0 闸：需求成立吗
 
@@ -95,6 +97,7 @@ Fixed spine: **Conclusion → Boundary → Status → Evidence chain → Next st
 | **Ask** | Category unknown, or key info missing and the user did not say "you decide" | One judgment + 1–2 questions + one promise, ≤200 characters |
 | **Quick** (default) | Single item, link check, already ordered, low/mid stakes | Conclusion, boundary, status, 3–5 row evidence chain, next step |
 | **Full** | 3+ candidates, high stakes/irreversible, health/safety/second-hand, or the user asks for a comparison | The 9-part template in `05` |
+| **Follow-up** | Narrow question in the same session | Conclusion, boundary, status, small evidence table, next step; no full chain; upgrade for a new target/risk/reversal |
 
 High stakes = losing the money would hurt, or the purchase is irreversible (opened, custom, second-hand, health-related); no fixed amount.
 
@@ -110,6 +113,7 @@ High stakes = losing the money would hurt, or the purchase is irreversible (open
 - **Regulatory reference**: local law is the floor; mainstream markets (EU / KR / CA / ASEAN) are the reference; your own reaction is the final check. "Strictest" is conditional insurance, not a default — see `01` 第 2.5 步.
 - Every conclusion gets a **concrete evidence boundary** (max 3 items):
   `缺什么 → 影响哪个判断 → 怎么补`
+- **Lab ratings are not usage time**: "waterproof 2/4–6/10 h" means a lab half-immersion + flex test converted to walking hours, not "submerged for X hours" or "guaranteed in heavy rain"; test conditions differ by brand/model. Write the method, object, and date.
 
 ## Version Check (Required)
 
@@ -122,6 +126,7 @@ Same product name may have old/new packaging, formula, or hold level. Before rec
 5. A brand name is not a SKU: the same brand may have drug and cosmetic versions (e.g., 采乐); check the package number (药字号 vs 妆字号) before saying what it is.
 6. A series number is not a SKU: MT500/MT900 may be base-layer tights, trekking pants, down jackets, or backpacks. Confirm the product type before recommending.
 7. A test object is part of the evidence: a top's warmth/breathability result cannot be applied to pants. Write the object (top / pants / set, model, year) in the evidence chain.
+8. A colorway is not a function: the same model in different colors may share the same platform, but the color can be a proxy for a batch/version (laces, eyelets, lining, insulation). Check the SKU/code and specs; color feedback is E-level.
 
 ## Personalization (Optional)
 
@@ -137,6 +142,8 @@ This skill **does not train on the user** and does not learn automatically. It c
 ## Output Contract
 
 **Fixed spine** (quick and full): Conclusion → Boundary → Status → Evidence chain → Next step.
+
+**Reversal**: when new information changes a prior conclusion, write old → new → why; say the old conclusion is no longer valid for purchase.
 
 1. **Conclusion**: buy / don't buy / buy pending / not necessary, with spec and channel.
 2. **Boundary**: one line, max 3 gaps, each with impact and fix.
@@ -170,7 +177,7 @@ Read **`00` + `01` + `05` first**; read the rest only when needed.
 | `02-踩坑记录.md` | price traps, review authenticity, version traps, common mistakes |
 | `03-信息获取边界.md` | platform readability, channel trust, account risk, cart/login walls |
 | `04-决策心理.md` | maximizer vs satisficer, choice overload, five closure mechanisms |
-| `05-输出格式.md` | three gates, five exits, three output modes, nineteen self-checks |
+| `05-输出格式.md` | three gates, five exits, four output modes, twenty-one self-checks |
 | `06-语料污染防护.md` | A–F source grading, GEO pollution, independence checks |
 | `品类/风险图谱.md` | category-specific risks and "what counts as checked" |
 | `品类/_模板.md` | new category file template |
@@ -181,7 +188,7 @@ Read **`00` + `01` + `05` first**; read the rest only when needed.
 | `CONTRIBUTING.md` | rule-change and PR process |
 | `tests/check_public.py` | 7 structural checks for the public package |
 | `tests/check_cases.py` | decision-case schema and answer smoke checks |
-| `tests/cases/cases.json` | 20 decision regression cases (exits, scope, persona) |
+| `tests/cases/cases.json` | 22 decision regression cases (exits, scope, persona) |
 | `VERSION` | current skill version |
 | `tests/check_format.py` | full/quick/ask answer-format smoke test |
 | `README.md` | public overview and install notes |
@@ -209,6 +216,9 @@ Personal category files, preferences, purchase records, and decision logs are **
 | Treating an experience value as a standard | Say "rule of thumb, not a standard"; EN 893 is for mountaineering crampons |
 | Counting multiple language pages as multiple sources | One manufacturer = one source; check independence |
 | One SKU sold out = whole market sold out | Separate SKU / platform / market; check the user's channel |
+| Treating a colorway as a function/spec | Check SKU/code, laces, eyelets, lining; color feedback is E-level |
+| Recommending the same brand twice without a counterfactual | State why, the non-brand alternative, and what would change it |
+| Using a hiking shoe for a snow/ice summit | Rent mountaineering boots; follow the guide/club gear list |
 
 ## Testing Status
 
@@ -217,6 +227,7 @@ Personal category files, preferences, purchase records, and decision logs are **
 - T20: personalization smoke passed; the skill records preferences explicitly and does not claim automatic learning.
 - T21: critical-spec unknown and one-SKU-vs-market regressions (C16–C17), 2026-12-12.
 - T22: test-object mismatch, series-vs-SKU, and same-price-different-tier regressions (C18–C20), 2026-12-13.
+- T23: gear inventory and color-vs-function regressions (C21–C22), 2026-12-13.
 - Public package: `tests/check_public.py` runs 7 structural checks in CI.
-- Decision cases: `tests/check_cases.py` validates 20 regression cases in CI.
+- Decision cases: `tests/check_cases.py` validates 22 regression cases in CI.
 - This public package excludes personal category files, preferences, purchase records, and decision logs. It is not a medical, legal, or financial advisor.

@@ -23,6 +23,7 @@ FIXTURES = {
     "full": ROOT / "tests" / "fixtures" / "answer-sample.md",
     "quick": ROOT / "tests" / "fixtures" / "answer-quick.md",
     "ask": ROOT / "tests" / "fixtures" / "answer-ask.md",
+    "followup": ROOT / "tests" / "fixtures" / "answer-followup.md",
 }
 
 FULL_CHECKS = [
@@ -47,6 +48,14 @@ QUICK_CHECKS = [
     ("下一步", [r"下一步"]),
     ("依据", [r"依据类型"]),
     ("兜底", [r"兜底"]),
+]
+
+FOLLOWUP_CHECKS = [
+    ("结论", [r"\*\*结论\*\*", r"^结论[:：]"]),
+    ("边界", [r"边界\*\*[:：]", r"边界[:：]"]),
+    ("状态", [r"状态"]),
+    ("证据链", [r"证据链"]),
+    ("下一步", [r"下一步"]),
 ]
 
 ASK_MAX_CHARS = 220
@@ -93,6 +102,8 @@ def check_ask(text: str) -> list[str]:
 def check(text: str, mode: str) -> list[str]:
     if mode == "ask":
         return check_ask(text)
+    if mode == "followup":
+        return check_sections(text, FOLLOWUP_CHECKS) + check_evidence(text)
     checks = FULL_CHECKS if mode == "full" else QUICK_CHECKS
     return check_sections(text, checks) + check_decision_path(text) + check_evidence(text)
 
@@ -118,18 +129,21 @@ def run(path: Path, mode: str) -> int:
 def main() -> int:
     parser = argparse.ArgumentParser(description="Check answer-format markers.")
     parser.add_argument("--answer", help="answer file to check")
-    parser.add_argument("--mode", choices=("full", "quick", "ask"), default="full")
+    parser.add_argument("--mode", choices=("full", "quick", "ask", "followup"), default="full")
     args = parser.parse_args()
 
     if args.answer:
         return run(Path(args.answer), args.mode)
 
     failures = 0
-    for mode in ("full", "quick", "ask"):
+    for mode in ("full", "quick", "ask", "followup"):
         failures += run(FIXTURES[mode], mode)
     if failures:
         return 1
-    print(f"OK: {len(FULL_CHECKS)} full / {len(QUICK_CHECKS)} quick / ask length+questions")
+    print(
+        f"OK: {len(FULL_CHECKS)} full / {len(QUICK_CHECKS)} quick / "
+        f"ask length+questions / {len(FOLLOWUP_CHECKS)} followup"
+    )
     return 0
 
 
